@@ -1,6 +1,16 @@
 #pragma once 
 
-#include <array>
 #include <cstdint>
+#include <span>
+#include <optional>
+#include <cstddef>
 
-std::array<std::uint8_t, 32> nibbles(const std::array<std::uint8_t, 16> &arr);
+class Nibbler {
+  public:
+    explicit Nibbler(std::span<const std::uint8_t> bytes);
+    std::optional<std::uint8_t> next();
+
+  private:
+    std::span<const std::uint8_t> bytes_;
+    std::size_t index_ = 0;
+};

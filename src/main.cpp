@@ -12,10 +12,10 @@ int main (int argc, char *argv[]) {
     0x78, 0x92,0x2e, 0x03
   };
 
-  std::array<std::uint8_t, 32> out = nibbles(arr);
+  Nibbler nibbler{arr};
 
-  for(auto n : out) {
-    std::cout << std::hex << static_cast<unsigned>(n) << '\n';
+  while(auto n = nibbler.next()) {
+    std::cout << std::hex << static_cast<unsigned>(*n) << '\n';
   }
 
   return 0;

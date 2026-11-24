@@ -1,17 +1,17 @@
 #include "nibbler.hpp"
 
-using std::array;
-using std::uint8_t;
-using std::size_t;
+Nibbler::Nibbler(std::span<const std::uint8_t> bytes) : bytes_(bytes) {}
 
-array<uint8_t, 32> nibbles(const array<uint8_t, 16> &arr) {
-  array<uint8_t, 32> out{};
-  size_t index = 0;
-
-  for (auto n : arr) {
-    out[index++] = n >> 4;
-    out[index++] = n & 0b00001111; // 
+std::optional<std::uint8_t> Nibbler::next() {
+  if (index_ >= bytes_.size() * 2) {
+    return std::nullopt;
   }
 
-  return out;
+  std::uint8_t byte = bytes_[index_ / 2];
+  
+  std::uint8_t nibble = (index_ & 1) ? byte & 0b00001111 :  byte >> 4;
+  
+  index_++;
+
+  return nibble;
 }
