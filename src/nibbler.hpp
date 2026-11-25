@@ -9,6 +9,7 @@ class Nibbler {
   public:
     explicit Nibbler(std::span<const std::uint8_t> bytes);
     std::optional<std::uint8_t> next();
+    std::array<std::uint8_t, 32> get();
 
   private:
     std::span<const std::uint8_t> bytes_;

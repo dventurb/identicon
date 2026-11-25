@@ -1,5 +1,5 @@
 #include "nibbler.hpp"
-
+#include <iostream>
 Nibbler::Nibbler(std::span<const std::uint8_t> bytes) : bytes_(bytes) {}
 
 std::optional<std::uint8_t> Nibbler::next() {
@@ -14,4 +14,15 @@ std::optional<std::uint8_t> Nibbler::next() {
   index_++;
 
   return nibble;
+}
+
+std::array<std::uint8_t, 32> Nibbler::get() {
+  std::array<std::uint8_t, 32> out{};
+
+  size_t idx = 0;
+  while (auto n = Nibbler::next()) {
+    out[idx++] = n.value();
+  }
+
+  return out;
 }
