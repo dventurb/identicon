@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <iostream>
 
 Hsl::Hsl(float hue, float saturation, float lightness) : hue_(hue), saturation_(saturation), lightness_(lightness) {}
 

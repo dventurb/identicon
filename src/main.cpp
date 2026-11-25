@@ -7,6 +7,7 @@
 #include "hsl.hpp"
 
 int main (int argc, char *argv[]) {
+  /*
   std::array<std::uint8_t, 16> in {
     0xe9, 0x9a, 0x18, 0xc4, 
     0x28, 0xcb, 0x38, 0xd5, 
@@ -21,12 +22,23 @@ int main (int argc, char *argv[]) {
   float s = ((out[28] << 4) | out[29]) * 100.0f / 255.0f;
   float l = ((out[30] << 4) | out[31]) * 100.0f / 255.0f;
 
-  Hsl hsl{h, s, l};
+  */
 
-  Rgb rgb = hsl.rgb();
+  float samples[5][3] = {
+    {0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 100.0f},
+    {0.0f, 100.0f, 50.0f},
+    {120.0f, 100.0f, 50.0f},
+    {240.0f, 100.0f, 50.0f},
+  };
 
-  std::cout << "HSL(" << h << ", " << s << "," << l << ") " << "\n";
-  std::cout << "RGB(" << static_cast<float>(rgb.r) << ", " << static_cast<float>(rgb.g) << ", " << static_cast<float>(rgb.b) << ")" << "\n";
+  for (int i = 0; i < 5; i++) {
+    Hsl hsl{samples[i][0], samples[i][1], samples[i][2]};
+    Rgb rgb = hsl.rgb();
+
+    std::cout << "HSL(" << samples[i][0] << ", " << samples[i][1] << "," << samples[i][2] << ") " " ";
+    std::cout << "RGB(" << static_cast<float>(rgb.r) << ", " << static_cast<float>(rgb.g) << ", " << static_cast<float>(rgb.b) << ")" << "\n";
+  }
 
   return 0;
 }
