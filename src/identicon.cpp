@@ -23,3 +23,21 @@ std::array<bool, 25> Identicon::pixels() {
 
   return pixels;
 }
+
+Rgb Identicon::foreground() {
+  std::uint16_t h = (source_[25] << 8) | (source_[26] << 4) | source_[27];
+  std::uint16_t s = (source_[28] << 4) | source_[29];
+  std::uint16_t l = (source_[30] << 4) | source_[31];
+
+  float hue = map(h, 0.0f, 4095.0f, 0.0f, 360.0f);
+  float sat = map(s, 0.0f, 255.0f, 0.0f, 100.0f);
+  float lum = map(l, 0.0f, 255.0f, 0.0f, 100.0f);
+
+  Hsl hsl{hue, sat, lum};
+
+  return hsl.rgb();
+}
+
+float Identicon::map(uint16_t value, float start1, float stop1, float start2, float stop2) {
+  return start2 + (static_cast<float>(value) - start1) * (stop2 - start2) / (stop1 - start1);
+}
