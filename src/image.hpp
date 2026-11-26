@@ -10,6 +10,10 @@ class RgbImage {
 public:
   explicit RgbImage(std::size_t width, std::size_t height, Rgb color);
   void put_pixel(std::size_t x, std::size_t y, Rgb color);
+  size_t width() const;
+  size_t height() const;
+  size_t size() const;
+  const std::vector<std::uint8_t> &pixels() const;
 
 private:
   std::size_t width_;
