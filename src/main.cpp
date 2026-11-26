@@ -24,15 +24,16 @@ int main (int argc, char *argv[]) {
 
   */
 
-  float samples[5][3] = {
+  float samples[6][3] = {
     {0.0f, 0.0f, 0.0f},
     {0.0f, 0.0f, 100.0f},
     {0.0f, 100.0f, 50.0f},
     {120.0f, 100.0f, 50.0f},
     {240.0f, 100.0f, 50.0f},
+    {290.637f, 52.529f, 59.863f},
   };
 
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 6; i++) {
     Hsl hsl{samples[i][0], samples[i][1], samples[i][2]};
     Rgb rgb = hsl.rgb();
 
