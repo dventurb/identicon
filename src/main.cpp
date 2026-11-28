@@ -4,20 +4,24 @@
 #include <iomanip>
 
 #include "identicon.hpp"
+#include "md5.hpp"
 #include "ppm.hpp"
 
 int main (int argc, char *argv[]) {
-  std::array<std::uint8_t, 16> in = 
-  {
-    0x5d, 0x41, 0x40, 0x2a,
-    0xbc, 0x4b, 0x2a, 0x76,
-    0xb9, 0x71, 0x9d, 0x91,
-    0x10, 0x17, 0xc5, 0x92
-  };
+  if (argc != 3) {
+    std::cout << "Usage: ./identicon <username> <filename>\n";
+    return 1;
+  }
 
-  Identicon identicon(in);  
+  std::string username = argv[1];
+  std::string filename = argv[2];
+
+  std::array<uint8_t, 16> hash = md5(username);
+
+  Identicon identicon(hash);  
   RgbImage image = identicon.image();
-  write_ppm(image, "output.ppm");
+
+  write_ppm(image, filename);
 
   return 0;
 }
