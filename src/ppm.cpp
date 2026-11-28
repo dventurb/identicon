@@ -2,7 +2,7 @@
 
 #include <fstream>
 
-void write_ppm(const RgbImage& image, const std::string &filename)
+void write_ppm(const RgbImage& image, const std::string filename)
 {
   std::ofstream out(filename, std::ios::binary);
   if (!out) return;

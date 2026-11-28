@@ -1,6 +1,6 @@
 #include "image.hpp"
 
-RgbImage::RgbImage(std::size_t width, std::size_t height, Rgb color) : width_(width), height_(height) {
+RgbImage::RgbImage(std::size_t width, std::size_t height, const Rgb color) : width_(width), height_(height) {
   buffer_.resize(width * height * 3, 0);
 
   for (std::size_t y = 0; y < height_; y++) {
@@ -10,16 +10,15 @@ RgbImage::RgbImage(std::size_t width, std::size_t height, Rgb color) : width_(wi
   }
 }
 
-
-size_t RgbImage::width() const {
+std::size_t RgbImage::width() const {
   return width_;
 }
 
-size_t RgbImage::height() const {
+std::size_t RgbImage::height() const {
   return height_;
 }
 
-size_t RgbImage::size() const {
+std::size_t RgbImage::size() const {
   return buffer_.size();
 }
 
@@ -27,7 +26,7 @@ const std::vector<std::uint8_t>& RgbImage::pixels() const {
   return buffer_;
 }
 
-void RgbImage::put_pixel(std::size_t x, std::size_t y, Rgb color) {
+void RgbImage::put_pixel(std::size_t x, std::size_t y, const Rgb color) {
   int idx = (y * width_ + x) * 3;
 
   buffer_[idx] = color.r;

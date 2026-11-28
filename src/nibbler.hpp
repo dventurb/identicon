@@ -4,6 +4,7 @@
 #include <span>
 #include <optional>
 #include <cstddef>
+#include <array>
 
 class Nibbler {
   public:

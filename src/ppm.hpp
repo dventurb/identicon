@@ -4,4 +4,4 @@
 
 #include <string>
 
-void write_ppm(const RgbImage& image, const std::string &filename);
+void write_ppm(const RgbImage& image, const std::string filename);
